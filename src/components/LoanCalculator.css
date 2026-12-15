@@ -1,0 +1,273 @@
+.emi {
+  --emi-surface: #ffffff;
+  --emi-text: #141a2e;
+  --emi-muted: #5b6378;
+  --emi-border: #d5d9e6;
+  --emi-accent: #4338ca;
+  --emi-error: #c0262d;
+  --emi-panel: #312e81;
+  --emi-interest: #fbbf24;
+  --emi-principal: #a5b4fc;
+  --emi-on-accent: #ffffff;
+
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  overflow: hidden;
+  color: var(--emi-text);
+  background: var(--emi-surface);
+  border: 1px solid var(--emi-border);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px -24px rgb(20 26 60 / 35%);
+}
+
+@media (prefers-color-scheme: dark) {
+  .emi {
+    --emi-surface: #151a28;
+    --emi-text: #eef1fb;
+    --emi-muted: #9aa3bb;
+    --emi-border: #30374d;
+    --emi-accent: #8b85ff;
+    --emi-error: #ff8a8f;
+    --emi-panel: #252263;
+    --emi-on-accent: #12102e;
+  }
+}
+
+.emi *,
+.emi *::before,
+.emi *::after {
+  box-sizing: border-box;
+}
+
+.emi__form,
+.emi__results {
+  flex: 1 1 340px;
+  min-width: 0;
+  padding: 32px;
+}
+
+.emi__title {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.emi__subtitle {
+  margin: 6px 0 24px;
+  color: var(--emi-muted);
+  font-size: 0.9rem;
+}
+
+.emi__field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.emi__control {
+  display: flex;
+  gap: 8px;
+}
+
+.emi__input {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--emi-border);
+  border-radius: 10px;
+}
+
+.emi__input:focus-within {
+  border-color: var(--emi-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--emi-accent) 25%, transparent);
+}
+
+.emi__input[data-invalid] {
+  border-color: var(--emi-error);
+}
+
+.emi__input input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  outline: 0;
+}
+
+.emi__input span {
+  padding-right: 12px;
+  color: var(--emi-muted);
+  font-size: 0.85rem;
+}
+
+.emi__message {
+  min-height: 1.3em;
+  margin: 4px 0 10px;
+  color: var(--emi-muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.emi__message--error {
+  color: var(--emi-error);
+}
+
+.emi button {
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.emi button:focus-visible {
+  outline: 2px solid var(--emi-accent);
+  outline-offset: 2px;
+}
+
+.emi__toggle {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--emi-border);
+  border-radius: 10px;
+}
+
+.emi__toggle button {
+  padding: 0 12px;
+  color: var(--emi-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+}
+
+.emi__toggle button[aria-pressed='true'] {
+  color: var(--emi-on-accent);
+  background: var(--emi-accent);
+}
+
+.emi__reset {
+  padding: 8px 18px;
+  color: var(--emi-text);
+  background: transparent;
+  border: 1px solid var(--emi-border);
+  border-radius: 8px;
+}
+
+.emi__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+}
+
+.emi__results {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffffff;
+  background: var(--emi-panel);
+}
+
+.emi__results dl,
+.emi__results dd {
+  margin: 0;
+}
+
+.emi__results dd {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.emi__headline {
+  margin-bottom: 24px;
+}
+
+.emi__headline dt {
+  color: #c7d2fe;
+  font-size: 0.9rem;
+}
+
+.emi__headline dd {
+  font-size: clamp(1.6rem, 11cqi, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.emi__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 12px 0;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  font-size: 0.95rem;
+}
+
+.emi__row dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c7d2fe;
+}
+
+.emi__row--total {
+  font-weight: 700;
+}
+
+.emi__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.emi__dot--principal {
+  background: var(--emi-principal);
+}
+
+.emi__dot--interest {
+  background: var(--emi-interest);
+}
+
+.emi__bar {
+  height: 10px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: var(--emi-interest);
+  border-radius: 99px;
+}
+
+.emi__bar span {
+  display: block;
+  height: 100%;
+  background: var(--emi-principal);
+  transition: width 0.25s ease;
+}
+
+.emi__empty {
+  margin: 16px 0 0;
+  color: #c7d2fe;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 420px) {
+  .emi__form,
+  .emi__results {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emi__bar span {
+    transition: none;
+  }
+}
