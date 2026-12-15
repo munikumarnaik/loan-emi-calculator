@@ -2,6 +2,8 @@
 
 A small, accessible loan EMI calculator built as a React + TypeScript component.
 
+**Run in the browser:** [StackBlitz](https://stackblitz.com/github/munikumarnaik/loan-emi-calculator) · [CodeSandbox](https://codesandbox.io/p/github/munikumarnaik/loan-emi-calculator)
+
 ![Loan EMI Calculator](docs/screenshot.png)
 
 ## Run it
